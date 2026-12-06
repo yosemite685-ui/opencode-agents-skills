@@ -101,3 +101,34 @@ node scripts/verify.sh 2>/dev/null || ./scripts/verify.sh
 
 Then, in OpenCode, run `opencode agent list` (Desktop/CLI) or open the agent
 picker (Web) and confirm the 32 agents and 179 skills appear.
+
+## 7. Self-hosted Web server (opencode.waeyuk.com)
+
+The hosted Web instance does **not** read your Mac's `~/.config/opencode`.
+It runs `opencode serve` on its own machine, so skills must be copied to the
+server's global config directory and the service restarted:
+
+```bash
+# from your machine (adapt host, service name and paths)
+rsync -az --delete \
+  --exclude='.git' --exclude='docs/media' --exclude='.DS_Store' \
+  ~/.config/opencode/skills/ HOST:/root/.config/opencode/skills/
+
+ssh HOST 'systemctl restart opencode-web.service'
+
+# verify (the login/password are the server's OpenCode credentials)
+ssh HOST 'curl -s -u "$OPENCODE_SERVER_USERNAME:$OPENCODE_SERVER_PASSWORD" \
+  http://127.0.0.1:4096/api/skill | python3 -c "import sys,json;print(len(json.load(sys.stdin)["data"]))"'
+```
+
+Notes:
+
+- v2 scans both the **global** config dir (`~/.config/opencode/skills`) and the
+  **project** dir (`<project>/.opencode/skills`) for the location it serves.
+  Copy into the global dir to make the skills available to every session.
+- The API returns the merged list (global + project + `.agents/skills` +
+  built-ins), so the count can legitimately exceed 179.
+- After the restart, the browser tab needs a reload (`Ctrl/Cmd+R`) to fetch
+  the new skill list.
+- A skill with invalid frontmatter (e.g. a duplicated YAML key) is skipped
+  silently by v2. Keep frontmatter keys unique at every level.
