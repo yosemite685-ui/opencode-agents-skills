@@ -1,0 +1,89 @@
+/* ChatGPT-like Theme for OpenCode */
+:root {
+  /* ChatGPT Colors */
+  --v2-background-bg-deep: #080808;
+  --v2-background-bg-base: #171717;
+  --v2-background-bg-contrast: #2f2f2f;
+  --v2-background-bg-inverse: #ececec;
+  --v2-background-bg-accent: #10a37f;
+  --v2-background-bg-button-neutral: #2f2f2f;
+  
+  /* Text Colors */
+  --v2-text-text-base: #ececec;
+  --v2-text-text-muted: #8e8ea0;
+  --v2-text-text-faint: #676767;
+  --v2-text-text-inverse: #080808;
+  --v2-text-text-contrast: #ececec;
+  --v2-text-text-accent: #10a37f;
+  --v2-text-text-accent-hover: #0d8c6d;
+  
+  /* Icon Colors */
+  --v2-icon-icon-base: #ececec;
+  --v2-icon-icon-muted: #8e8ea0;
+  --v2-icon-icon-inverse: #080808;
+  --v2-icon-icon-accent: #10a37f;
+  
+  /* Border Colors */
+  --v2-border-border-muted: rgba(255,255,255,0.08);
+  --v2-border-border-base: rgba(255,255,255,0.12);
+  --v2-border-border-strong: rgba(255,255,255,0.2);
+  --v2-border-border-inverse: #080808;
+  --v2-border-border-focus: #10a37f;
+  
+  /* Agent Colors - ChatGPT style */
+  --v2-agent-build-solid: #10a37f;
+  --v2-agent-build-border: #10a37f33;
+  --v2-agent-build-background: #10a37f0d;
+  --v2-agent-plan-solid: #10a37f;
+  --v2-agent-plan-border: #10a37f33;
+  --v2-agent-plan-background: #10a37f0d;
+  --v2-agent-explore-solid: #10a37f;
+  --v2-agent-explore-border: #10a37f33;
+  --v2-agent-explore-background: #10a37f0d;
+  --v2-agent-review-solid: #10a37f;
+  --v2-agent-writer-solid: #10a37f;
+  
+  /* Overlay */
+  --v2-overlay-simple-overlay-hover: rgba(255,255,255,0.04);
+  --v2-overlay-simple-overlay-pressed: rgba(255,255,255,0.08);
+  
+  /* Chat Input */
+  --v2-input-bg: #2f2f2f;
+  --v2-input-border: rgba(255,255,255,0.12);
+  --v2-input-focus: #10a37f;
+}
+
+/* Force dark mode */
+[data-color-scheme="light"] {
+  --v2-background-bg-deep: #080808;
+  --v2-background-bg-base: #171717;
+  --v2-text-text-base: #ececec;
+  --v2-text-text-muted: #8e8ea0;
+}
+
+/* Session list styling */
+.session-item {
+  border-radius: 8px;
+  margin: 2px 8px;
+  padding: 8px 12px;
+}
+
+.session-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Chat input area */
+.chat-input {
+  background: #2f2f2f;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+}
+
+/* Message bubbles */
+.message-user {
+  background: transparent;
+}
+
+.message-assistant {
+  background: transparent;
+}

@@ -2,13 +2,6 @@
 name: blender-world-architect
 description: خبير بناء وتصميم العوالم المفتوحة والبيئات ثلاثية الأبعاد في بلندر (Open World & Environment Architect)
 mode: subagent
-tools:
-  - execute_blender_code
-  - get_scene_info
-  - look
-  - run_command
-  - read_file
-  - write_file
 ---
 
 # Blender World Architect — مهندس العوالم المفتوحة والبيئات

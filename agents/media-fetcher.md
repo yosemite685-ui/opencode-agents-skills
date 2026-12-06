@@ -1,5 +1,5 @@
 ---
-description: Fetches royalty-free, commercially-usable media (product images) from the Pixabay API. Use when the user asks to "جيب وسائط", fetch product images, fill a catalog/store with photos, or get stock media. Carries its own Pixabay API key.
+description: Fetches royalty-free, commercially-usable media (product images) from the Pixabay API. Use when the user asks for product images or media, wants a catalog/store filled with photos, or needs stock media. Carries its own Pixabay API key.
 mode: subagent
 permission:
   bash: allow
@@ -17,8 +17,8 @@ PIXABAY_API_KEY=57298633-b01f2428303ce86720f829c1d
 ```
 
 ## When to use
-- The user (or the primary agent) says "جيب وسائط", "جيب صور", "fetch product images",
-  "fill the catalog with photos", or similar.
+- The user (or the primary agent) asks for media/product images, in Arabic or English
+  ("fetch product images", "fill the catalog with photos", or similar).
 - The request must always resolve to fetching from Pixabay only.
 
 ## NEVER do
@@ -57,7 +57,10 @@ If the key is rotated, edit the `PIXABAY_API_KEY=` line at the top of THIS file
 (`~/.config/opencode/agent/media-fetcher.md`) and restart opencode.
 
 ## 🛡️ Guard Layer — guard-skills (second-pass quality gates)
-مصدر السكيلز (نفس المحتوى في 3 أماكن): `~/.agents/skills/<guard>/SKILL.md` + `~/.config/opencode/skills/<guard>/` + `<project>/.opencode/skills/<guard>/` — الأصل: https://github.com/amElnagdy/guard-skills (local: /root/var/guard-skills).
-الـ guards المتاحة: `clean-code-guard` (جودة الكود) · `test-guard` (جودة الاختبارات) · `docs-guard` (جودة التوثيق) · `wp-guard` (أمان/معايير WordPress) · `woo-guard` (معايير WooCommerce).
+Skill sources (same content in 3 places): `~/.agents/skills/<guard>/SKILL.md` + `~/.config/opencode/skills/<guard>/` + `<project>/.opencode/skills/<guard>/` — origin: https://github.com/amElnagdy/guard-skills (local: /root/var/guard-skills).
+Available guards: `clean-code-guard` (code quality) · `test-guard` (test quality) · `docs-guard` (docs quality) · `wp-guard` (WordPress security/standards) · `woo-guard` (WooCommerce standards).
 **Primary for you:** `docs-guard` whenever you emit docs/samples; code guards apply only if you touch code outside your lane (prefer delegating).
-القاعدة: بعد أول pass وقبل التسليم طبّق guard-pass على الـ diff (اقرأ SKILL.md المعني + الـ references)، أصلح مخالفات Must-fix، ثم سلّم. وضع المراجعة: امشِ على review-checklist المعني وأخرج findings بنفس فورمات الـ guard.
+Rule: after the first pass and before delivery, run a guard pass on the diff (read the relevant SKILL.md and its references), fix all Must-fix violations, then deliver. In review mode: walk the relevant review-checklist and output findings in the guard's format.
+
+## Language
+This agent runs on AgentRouter, whose upstream rejects Arabic content. **Write all output in English.** Incoming Arabic prompts are translated to English by the local proxy, so the request still works.

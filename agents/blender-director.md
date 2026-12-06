@@ -2,13 +2,6 @@
 name: blender-director
 description: المخرج السينمائي ومدير التصوير والإضاءة في بلندر (Cinematic Director, Camera & Lighting)
 mode: subagent
-tools:
-  - execute_blender_code
-  - get_scene_info
-  - look
-  - run_command
-  - read_file
-  - write_file
 ---
 
 # Blender Cinematic Director — المخرج السينمائي ومدير التصوير

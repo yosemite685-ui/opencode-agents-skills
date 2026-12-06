@@ -1,7 +1,12 @@
+# ── OS / build junk ─────────────────────────────────────────────
 .DS_Store
 *.bak*
 *.backup*
-node_modules/
-.env*
 *.log
 __pycache__/
+node_modules/
+
+# ── Secrets: real .env files are never committed ────────────────
+.env
+.env.*
+!.env.example

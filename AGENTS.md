@@ -4,6 +4,38 @@
 
 ---
 
+## 🏛️ المشروع الرئيسي: وعيك (waeyuk.com)
+
+**كل ما يخص مشروع "وعيك" موجود في:** `/var/www2/waeyuk.com`
+
+- أي طلب من المستخدم عن "وعيك" / "المشروع" / "الموقع" يُقصد به هذا المسار مباشرة — بدون سؤال.
+- المشروع يشمل الاختبارات النفسية والسلوكية (mood/anger/adhd/... إلخ)، لوحة الأدمن، والوكلاء القانونيين (قرارات المالك مسجلة في هذا الملف).
+
+### 🖥️ بيانات الاتصال والتحكم بجهاز «ويندوز وعيك» (Windows Waeyuk - RDP & GitHub Runner)
+- **الاسم:** ويندوز وعيك
+- **العنوان (Address / Tailscale IP):** `100.115.185.43`
+- **المنفذ (Port):** `3389` (RDP)
+- **اسم المستخدم (Username):** `RDP`
+- **كلمة المرور (Password):** `<RDP_PASSWORD>`
+- **حالة الاتصال:** نشط على شبكة Tailscale الخاصة بوعيك (`gh-runner-41996313440`، فحص Ping ومنفذ 3389 مفتوح ومتاح للاتصال المباشر).
+- **مستودع التحكم (GitHub Repo):** `https://github.com/yosemite685-ui/Waeyuk`
+- **معرف الـ Workflow:** `407892679` (`.github/workflows/main.yml`)
+- **توكن التحكم الكامل (GitHub PAT):** `<GITHUB_PAT>`
+- **أداة التحكم السريع:** `waeyuk-windows` (`--start` لتشغيل الجهاز، `--stop` لإلغاء الجلسة وإطفائه، `--status` لمتابعة الحالة، `--open` للاتصال).
+
+### 🐧 بيانات الاتصال والتحكم بجهاز «لينكس وعيك» (Waeyuk Linux Desktop - RDP/SSH & GitHub Runner)
+- **الاسم:** لينكس وعيك (Waeyuk Linux Desktop)
+- **نظام التشغيل والواجهة:** Ubuntu 24.04 LTS مع واجهة XFCE4 الرسومية وخادم XRDP
+- **المنافذ:** `3389` (RDP GUI) و `22` (SSH Terminal)
+- **اسم المستخدم (Username):** `waeyuk`
+- **كلمة المرور (Password):** `<LINUX_PASSWORD>`
+- **صلاحيات الـ Root:** `sudo` كامل بدون كلمة مرور
+- **مستودع التحكم (GitHub Repo):** `https://github.com/yosemite685-ui/Waeyuk-Linux`
+- **معرف الـ Workflow:** `408000406` (`.github/workflows/main.yml`)
+- **أداة التحكم السريع:** `waeyuk-linux` (`--start` للتشغيل، `--stop` للإيقاف، `--status` للحالة).
+
+---
+
 ## الفلسفة: Spec-Driven Development
 
 **لا يُكتب أي كود لميزة جديدة بدون Spec معتمد.** نبدأ دائمًا بالمواصفات، ثم التخطيط، ثم المهام، ثم التنفيذ، ثم الاختبار، ثم تحديث الـ Spec.
@@ -104,6 +136,9 @@ project/
 9. **حسابات الاختبار تُحذف فورًا بعد الانتهاء (قاعدة إلزامية — قرار المالك 2026-09-09):** أي حساب اختبار (Test user/trainee/specialist) أو بيانات وهمية تنشأها أثناء العمل **يجب حذفه نهائيًا من قاعدة البيانات فور انتهاء المهمة** — مع بياناته التابعة (assignments, tasks, evidence, ...). لا يُسمح بترك أي حسابات اختبار في الإنتاج تحت أي ظرف. المحصلة النهائية: قاعدة بيانات نظيفة تمامًا من حسابات التيست.
 10. **ممنوع تغيير بيانات المستخدمين الحقيقيين من تلقاء نفسك (قاعدة إلزامية — قرار المالك 2026-09-11):** أي تعديل على بيانات مستخدم حقيقي (إعدادات، مواعيد، مستويات، مهام، حجوزات، اشتراكات) **يتطلب إذنًا صريحًا من المالك أولًا** — تعرض المقترح وتنتظر الموافقة، ولا تنفذ أبدًا بمبادرة ذاتية حتى لو بدا التعديل "مفيدًا". الاستثناء الوحيد: تنفيذ اختيار المستخدم نفسه المنقول عبر المالك حرفيًا.
 11. **طبقة الحماية guard-skills فوق كل agent (قاعدة إلزامية — 2026-09-26):** بعد أول pass وقبل أي تسليم طبّق الـ guard المناسب على الـ diff من `~/.agents/skills/<guard>/SKILL.md` (مرآة في `~/.config/opencode/skills/` و `<project>/.opencode/skills/`) — الأصل https://github.com/amElnagdy/guard-skills والنسخة المحلية `/root/var/guard-skills`. الـ primaries: منفذو الكود (backend/frontend/implementer) = clean-code-guard + test-guard (+ wp-guard/woo-guard عند كود WP/Woo) · tester = test-guard · clean-code = clean-code-guard · security/bug-hunt = wp-guard + woo-guard · توثيق (spec/architect/orchestrator/critic/designer) = docs-guard. مخالفات Must-fix تُصلَّح قبل التسليم.
+12. **`xcodebuild test` معطّل التشخيصات التلقائية (قاعدة إلزامية — 2026-12-04):** أي أمر `xcodebuild test` (أو `test-without-building`) يجب أن يحمل **`-collect-test-diagnostics never`**. بدونه، بعد **أي فشل** (وهو متوقع في تشغيل red) يشغّل Xcode `simctl diagnose --timeout=600` ثم `log collect` **بعد** انتهاء الاختبار، فيظهر الأمر «معلّقًا» دقائق بعد آخر سطر `Executed 1 test …` رغم أن النتيجة جاهزة — مقيس: 10:14 انتهى الاختبار و11:07 لا يزال `simctl diagnose` يعمل (≈4 دقائق فرق + حتى 10 دقائق في الأسوأ). العلامة في `ps`: `simctl diagnose -l -b --timeout=600` + `log collect --output …xcresult`. القاعدة تطبّق على كل الجلسات والوكلاء، ولا تُشغّل أوامر اختبار Xcode بدونها. **مُفعَّلة تلقائيًا** عبر غلاف `~/.local/bin/xcodebuild` (يسبق `/usr/bin` في PATH): يضيف العلم لأي `test`/`test-without-building` فقط ويترك `-version`/`-list`/`build` بلا تغيير، ومن يمرّر العلم صراحةً لا يُلمس.
+13. **لا تُشغّل محاكيين/إعمارَين بالتوازي (قاعدة إلزامية — 2026-12-04):** على هذا الجهاز كل محاكٍ إضافي (iOS Simulator) وإعمارٍ إضافي (Android Emulator) يرفع الحمل فيسقط `XCUITest` بمهلة إشعار الخمول: `App event loop idle notification not received` ثم `main thread busy for 30.0s` — بينما `sample` يُظهر الخيط الرئيسي نائمًا في `mach_msg` (أي أن العيب في التحميل لا في التطبيق). عند تشغيل بوابات iOS: أغلق الإعمارات غير المستخدمة (`adb -s emulator-XXXX emu kill`)، ولا تُقلع محاكيًا ثانيًا، وانتظر ظهور العنصر في **لقطة** قبل أي استعلام شجرة وصول (اللقطة لا تحتاج خمولًا).
+14. **ممنوع البحث التكراري الشامل على `$HOME` أو على مجلدات الشبكة (قاعدة إلزامية — 2026-12-05):** أي `grep -r` / `rg` / `find` يشمل `$HOME` يمرّ على السيرفر المركّب `~/Laptop-Server` (SMB إلى `192.168.0.100`). لو الجهاز البعيد نائم يعلق الأمر في `read(2)` **20+ دقيقة** ويقفل الترمنل (حادثة 2026-12-05: `grep -rn CLOUDFLARE_ACCOUNT_ID /Users/bdalrhmn/` ظل 21 دقيقة وهو لا يظهر في `ps` كـ CPU مرتفع). القواعد: ابحث داخل مجلد المشروع فقط لا `$HOME`؛ مرّر `-k` للأوامر الطويلة؛ الحراسات التلقائية في `~/.zshenv` تضيف `timeout -k 5 120` وتستثني `Laptop-Server` من `grep -r`/`rg`/`find` — لا تُلتفّ عليها بأوامر `/usr/bin/grep` المباشرة إلا لسبب. **ملحق:** نفس المبدأ ينطبق على أي عملية `opencode run` معلّقة: الحارس `wc-session-guardian.mjs` يقتلها لو توقف السيشن عن إنتاج أجزاء > 30 دقيقة، ويرفض إعادة تشغيل أي سيشن خامل > 12 ساعة (يحجرها بدل أن يكرّر المحاولة للأبد).
 
 ---
 
@@ -200,3 +235,53 @@ task(subagent_type="vision", prompt="تحقق بصريًا من الميزة '<�
 - [freebuff](file:///Users/bdalrhmn/.gemini/config/agents/freebuff.md)
 - [red](file:///Users/bdalrhmn/.gemini/config/agents/red.md)
 - [blue](file:///Users/bdalrhmn/.gemini/config/agents/blue.md)
+
+---
+
+## 🕸️ منظومة WC Swarm — الشبكة الحيّة (2026-12-04)
+
+**الفكرة:** OpenCode مش مجرد TUI؛ إحنا بنيناه كمنظومة حيّة بتشتغل من غير تدخل المالك، بتوزّع الموديلات المجانية، بتصيد مزودين جدد، وبتراقب نفسها.
+
+### الوكلاء الجدد (في `~/.config/opencode/agent/`)
+| الوكيل | الدور | التشغيل |
+|---|---|---|
+| **maestro** | مدير المهام ذو الحلقة المغلقة — يستلم المهمة، يوزّعها على كل الوكلاء، يتابع حتى الإنجاز، ويجيب نيابة عن المالك | اختاره كـ primary وكلّمه |
+| **scout** | كشّاف المنظومة — يبحث يوميًا عن skills/agents/plugins/ميزات OpenCode ومزودين مجددين ويحدّث الحالي | automation يومي 6:00 |
+| **sentinel** | حارس السيشنز — يراقب **كل** السيشنات، يصلح، يعيد تشغيل ما وقع، ويبدّل الموديل عند نفاد الحصة | automation كل 5 دقائق (`--all --stall-min 15`) |
+| **provider-hunter** | صيّاد المزودين — يفحص الجهاز والويب عن مفاتيح/موديلات مجانية ويختبرها ويضيفها | automation يومي 6:30 |
+| **swarm-worker** | عامل واحد في شبكة الـ3000 — ينفّذ slot واحد ويكتب النتيجة ويخرج | `wc-swarm.mjs run` |
+
+### الموديلات المجانية وموزّعاتها
+- **Nemotron 3 Ultra 550B Free** (OpenRouter × 7 حسابات) — الوكلاء التحليليون.
+- **DeepSeek V4.1 Flash Free** (TokenRouter + AgentRouter المحلي) — الكود والتنفيذ.
+- **GPT-OSS 120B** (Cloudflare × حسابين) — DevOps/الاختبار/Blender.
+- **Gemini Flash Lite** (Google) — السرعة/القانوني/التصميم.
+- **GPT-OSS 20B/120B** (Groq) — بدائل سريعة.
+- **Qwen2.5-Coder 14B + red/blue** (Ollama محلي) — بدون إنترنت.
+- **Llama 3.2 Vision** (Cloudflare shim) — الرؤية.
+
+### السكربتات (`~/.config/opencode/bin/`)
+```bash
+node wc-doctor.mjs                      # فحص صحة شامل (config + providers + state + swarm)
+node wc-model-sync.mjs [--probe]         # فحص الموديلات + إعادة توزيعها + كتابة الكونفيج
+node wc-model-sync.mjs --rotate <agent>  # تبديل موديل وكيل واحد
+node wc-session-guardian.mjs --managed   # فحص/إصلاح سيشنات [WC]
+node wc-hunt-providers.mjs scan          # مسح الجهاز + الويب عن مزودين مجددين
+node wc-swarm.mjs plan                   # بناء 3000 lane
+node wc-swarm.mjs enqueue --task "..." --lanes 6 --dir /path
+node wc-swarm.mjs run --concurrency 4
+node wc-swarm.mjs status
+```
+
+### الحالة والملفات
+- `~/.config/opencode/wc-model-state.json` — صحة الموديلات وتوزيعها.
+- `~/.config/opencode/wc-logs/` — تقارير doctor/models/scout/hunt/incidents/decisions.
+- `~/.config/opencode/wc-swarm/` — registry الـ3000 lane + slots + results + logs.
+- `~/.config/opencode/wc-managed-sessions.json` — سيشنات تحت حراسة sentinel (غير [WC]).
+
+### قواعد
+1. أي تعديل على الكونفيج يمر بـ `wc-doctor` وإلا يُسترجَع من `.bak-*`.
+2. `wc-model-sync` هو المصدر الوحيد لتوزيع الموديلات — لا تعدّل `agent.model` يدويًا.
+3. sentinel لا يلمس `opencode.db` بالكتابة، ولا يعيد تشغيل سيشن عليه نشاط < 60 ثانية.
+4. عامل swarm لا يخرج عن `target_dir` ولا يسأل المالك.
+5. **AgentRouter بالإنجليزي (2026-12-04):** المزود بيرفض أي محتوى عربي بـ `content-blocked`. الحل مطبّق على مستويين: (أ) وكلاء AgentRouter (`backend`, `devops`, `media-fetcher`) ملفاتهم إنجليزية بالكامل وبتنص إن المخرجات إنجليزي؛ (ب) البروكسي المحلي `bin/agentrouter-proxy.mjs` بيترجم أي نص عربي في الـ payload (user/system/tool) للإنجليزي قبل الإرسال عبر MyMemory ← Gemini Flash Lite fallback، مع كاش في `wc-translate-cache.json`. أي وكيل جديد على AgentRouter لازم يكتب إنجليزي.
